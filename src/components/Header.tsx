@@ -1,8 +1,86 @@
-import './Header.css'
+import "./Header.css";
+import { FaSearch } from "react-icons/fa";
+import { FaBell } from "react-icons/fa";
+import { FaCog } from "react-icons/fa";
+import { FaBars } from "react-icons/fa";
+import { FaRobot } from "react-icons/fa";
+import { FaPlus } from "react-icons/fa";
+import { FaMoon } from "react-icons/fa";
+import { FaStar } from "react-icons/fa";
+
 export default function Header() {
   return (
-    <header className="header">
-      <h1>My App</h1>
-    </header>
-  )
+    <div className="header-container">
+      <div className="header-container-left">
+        <div className="user-menu">
+          <FaBars />
+        </div>
+        <header className="header">
+          <div className="workspace-menu">
+            <h3>
+              <button type="button" className="workspace-trigger">
+                Quonex
+              </button>
+            </h3>
+            <div className="workspace-dropdown">
+              <ul className="workspace-list">
+                <li>workspace1</li>
+                <li>workspace2</li>
+                <li>workspace3</li>
+              </ul>
+            </div>
+          </div>
+        </header>
+      </div>
+      <div className="header-container-center">
+        <div className="search-container">
+          <input type="text" placeholder="Search..." className="search-bar" />
+          <FaSearch />
+        </div>
+        <div className="header-actions">
+          <div className="ai-assistant">
+            <FaRobot />
+          </div>
+          <div className="add-items">
+            <button type="button" className="add-container" aria-label="Add item">
+              <FaPlus />
+            </button>
+            <div className="add-menu">
+              <ul>
+                <li>New Project</li>
+                <li>New Task</li>
+                <li>New Workspace</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="header-container-right">
+        <div className="user-profile">
+          <img
+            src="https://via.placeholder.com/40"
+            alt="User Profile"
+            className="profile-picture"
+          />
+          <span className="user-name">John Doe</span>
+        </div>
+        <div className="notifications">
+          <FaBell />
+          <span className="notification-count">3</span>
+        </div>
+        <button
+          type="button"
+          className="theme-toggle"
+          aria-label="Switch to night mode"
+          title="Switch to night mode"
+        >
+          <FaMoon aria-hidden="true" />
+          <FaStar aria-hidden="true" />
+        </button>
+        <div className="settings">
+          <FaCog />
+        </div>
+      </div>
+    </div>
+  );
 }
