@@ -8,13 +8,27 @@ import { FaPlus } from "react-icons/fa";
 import { FaMoon } from "react-icons/fa";
 import { FaStar } from "react-icons/fa";
 
-export default function Header() {
+type HeaderProps = {
+  sidebarVisible: boolean;
+  onToggleSidebar: () => void;
+};
+
+export default function Header({
+  sidebarVisible,
+  onToggleSidebar,
+}: HeaderProps) {
   return (
     <div className="header-container">
       <div className="header-container-left">
-        <div className="user-menu">
+        <button
+          type="button"
+          className="user-menu"
+          aria-label="Toggle sidebar"
+          aria-expanded={sidebarVisible}
+          onClick={onToggleSidebar}
+        >
           <FaBars />
-        </div>
+        </button>
         <header className="header">
           <div className="workspace-menu">
             <h3>

@@ -1,0 +1,32 @@
+.sidebar {
+  box-sizing: border-box;
+  width: 240px;
+  padding: 16px;
+  color: var(--text-primary);
+  background: var(--surface-dark);
+}
+
+.sidebar[hidden] {
+  display: none;
+}
+
+.sidebar-nav-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-nav-item {
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+.sidebar-nav-item:hover {
+  background: var(--surface-hover);
+}

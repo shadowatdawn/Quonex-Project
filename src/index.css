@@ -1,0 +1,24 @@
+:root {
+  color-scheme: dark;
+  --surface-dark: #1a1a1a;
+  --surface-hover: #3a3a3a;
+  --text-primary: #f5f5f5;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #000;
+  color: var(--text-primary);
+}
+
+.App {
+  min-height: 100vh;
+  background: #000;
+}

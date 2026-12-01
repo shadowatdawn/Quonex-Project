@@ -1,27 +1,24 @@
-import './Sidebar.css'
+import "./Sidebar.css";
 
-export default function Sidebar() {
+type SidebarProps = {
+  isVisible: boolean;
+};
+
+export default function Sidebar({ isVisible }: SidebarProps) {
   return (
-    <aside className="sidebar">
-      <div className="sidebar-header">
-              <header className="sidebar-title">
-                <h1>Quonex</h1>
-              </header>
-      </div>
-      <div className="Tasks">
-        <h3 className="tasks-title">Tasks</h3>
-        <nav className="tasks-nav">
-          <ul className="tasks-nav-list">
-          <li className="tasks-nav-item">Completed</li>
-          <li className="tasks-nav-item">In Progress</li>
-          <li className="tasks-nav-item">to-do list</li>
-          <ul className="tasks-list">
-            <li>Task 1</li>
-            <li>Task 2</li>
-          </ul>
-          </ul>
-        </nav>
-      </div>
+    <aside className="sidebar" hidden={!isVisible}>
+      <nav className="sidebar-nav">
+        <ul className="sidebar-nav-list">
+          <li className="sidebar-nav-item">Dashboard</li>
+          <li className="sidebar-nav-item">Projects</li>
+          <li className="sidebar-nav-item">Tasks</li>
+          <li className="sidebar-nav-item">Teams</li>
+          <li className="sidebar-nav-item">Calendar</li>
+          <li className="sidebar-nav-item">Reports</li>
+          <li className="sidebar-nav-item">AI Assistant</li>
+          <li className="sidebar-nav-item">Chat</li>
+        </ul>
+      </nav>
     </aside>
-  )
+  );
 }
