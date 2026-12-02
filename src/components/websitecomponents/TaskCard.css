@@ -1,0 +1,90 @@
+.task-delete-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #4a4a4a;
+  color: #fff;
+  cursor: pointer;
+}
+
+.task-delete-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.task-delete-button:hover {
+  background: #5a5a5a;
+}
+
+.task-title {
+  margin: 0 32px 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.task-description-input {
+  box-sizing: border-box;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--surface-input);
+  color: var(--text-primary);
+  font: inherit;
+  resize: vertical;
+}
+
+.task-description-input::placeholder {
+  color: var(--text-muted);
+}
+
+.task-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.task-store-button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--surface-hover);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.task-store-button:hover {
+  background: var(--surface-hover-strong);
+}
+
+.task-description {
+  flex: 1;
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.task-stored-indicator {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  color: #22c55e;
+}
+
+.task-delete-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

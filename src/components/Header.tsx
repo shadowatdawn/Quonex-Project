@@ -6,16 +6,20 @@ import { FaBars } from "react-icons/fa";
 import { FaRobot } from "react-icons/fa";
 import { FaPlus } from "react-icons/fa";
 import { FaMoon } from "react-icons/fa";
-import { FaStar } from "react-icons/fa";
+import { FaSun } from "react-icons/fa";
 
 type HeaderProps = {
   sidebarVisible: boolean;
   onToggleSidebar: () => void;
+  theme: "dark" | "light";
+  onToggleTheme: () => void;
 };
 
 export default function Header({
   sidebarVisible,
   onToggleSidebar,
+  theme,
+  onToggleTheme,
 }: HeaderProps) {
   return (
     <div className="header-container">
@@ -85,11 +89,15 @@ export default function Header({
         <button
           type="button"
           className="theme-toggle"
-          aria-label="Switch to night mode"
-          title="Switch to night mode"
+          aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          onClick={onToggleTheme}
         >
-          <FaMoon aria-hidden="true" />
-          <FaStar aria-hidden="true" />
+          {theme === "dark" ? (
+            <FaSun aria-hidden="true" />
+          ) : (
+            <FaMoon aria-hidden="true" />
+          )}
         </button>
         <div className="settings">
           <FaCog />

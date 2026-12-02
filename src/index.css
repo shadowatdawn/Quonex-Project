@@ -1,8 +1,14 @@
 :root {
   color-scheme: dark;
+  --page-bg: #000;
   --surface-dark: #1a1a1a;
   --surface-hover: #3a3a3a;
+  --surface-hover-strong: #4a4a4a;
+  --surface-card: #242424;
+  --surface-input: #2b2b2b;
+  --border-color: #333;
   --text-primary: #f5f5f5;
+  --text-muted: #b8b8b8;
 }
 
 html,
@@ -14,11 +20,25 @@ body,
 
 body {
   min-height: 100vh;
-  background: #000;
+  background: var(--page-bg);
   color: var(--text-primary);
 }
 
 .App {
   min-height: 100vh;
-  background: #000;
+  background: var(--page-bg);
+  color: var(--text-primary);
+}
+
+.App[data-theme="light"] {
+  color-scheme: light;
+  --page-bg: #f5f6f8;
+  --surface-dark: #e5e7eb;
+  --surface-hover: #d1d5db;
+  --surface-hover-strong: #c4c9d1;
+  --surface-card: #fff;
+  --surface-input: #fff;
+  --border-color: #cbd5e1;
+  --text-primary: #1f2937;
+  --text-muted: #6b7280;
 }

@@ -91,6 +91,12 @@
   border-radius: 8px;
   box-shadow: none;
   border: none;
+  background: var(--surface-input);
+  color: var(--text-primary);
+}
+
+.search-bar::placeholder {
+  color: var(--text-muted);
 }
 
 .profile-picture {
@@ -155,7 +161,7 @@
   margin: 0;
   padding: 6px;
   list-style: none;
-  border: 1px solid #333;
+  border: 1px solid var(--border-color);
   border-radius: 4px;
   background: var(--surface-dark);
   color: var(--text-primary);
@@ -205,14 +211,6 @@
 .theme-toggle svg:first-child {
   width: 17px;
   height: 17px;
-}
-
-.theme-toggle svg:last-child {
-  position: absolute;
-  top: 5px;
-  right: 4px;
-  width: 9px;
-  height: 9px;
 }
 
 @media (max-width: 700px) {
