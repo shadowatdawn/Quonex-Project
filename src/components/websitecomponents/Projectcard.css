@@ -1,0 +1,105 @@
+.project-cancel-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #b8b8b8;
+  cursor: pointer;
+}
+
+.project-cancel-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.project-cancel-button:hover {
+  background: #3a3a3a;
+}
+
+.project-title {
+  margin: 0 32px 12px -8px;
+  overflow-wrap: anywhere;
+  color: var(--text-muted);
+}
+
+.project-description-input {
+  box-sizing: border-box;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--surface-input);
+  background: color-mix(in srgb, var(--surface-input) 94%, transparent);
+  color: var(--text-primary);
+  font: inherit;
+  resize: vertical;
+}
+
+.project-description-input:focus {
+  outline: none;
+}
+
+.project-description-input::placeholder {
+  color: var(--text-muted);
+}
+
+.project-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.project-store-button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--surface-hover);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.project-store-button:hover {
+  background: var(--surface-hover-strong);
+}
+
+.project-store-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.project {
+  background: color-mix(in srgb, var(--surface-card) 80%, transparent);
+}
+
+.project-description {
+  flex: 1;
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.project-stored-indicator {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  color: #22c55e;
+}
+
+.project-cancel-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

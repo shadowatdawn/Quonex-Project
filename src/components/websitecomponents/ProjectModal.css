@@ -1,0 +1,115 @@
+.project-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: 24px;
+  background: rgb(0 0 0 / 65%);
+}
+
+.project-modal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(650px, 100%);
+  height: min(470px, calc(100vh - 48px));
+  padding: 24px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--surface-card);
+  background: color-mix(in srgb, var(--surface-card) 80%, transparent);
+  color: var(--text-primary);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 40%);
+}
+
+.project-modal-cancel {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #b8b8b8;
+  cursor: pointer;
+}
+
+.project-modal-cancel svg {
+  width: 18px;
+  height: 18px;
+}
+
+.project-modal-cancel:hover {
+  background: #3a3a3a;
+}
+
+.project-modal-title-input {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 20px 0 16px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--surface-input);
+  background: color-mix(in srgb, var(--surface-input) 94%, transparent);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.project-modal-description-input {
+  box-sizing: border-box;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--surface-input);
+  background: color-mix(in srgb, var(--surface-input) 94%, transparent);
+  color: var(--text-primary);
+  font: inherit;
+  resize: vertical;
+}
+
+.project-modal-title-input:focus,
+.project-modal-description-input:focus {
+  outline: none;
+}
+
+.project-modal-description-input::placeholder {
+  color: var(--text-muted);
+}
+
+.project-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.project-modal-save {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--surface-hover);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.project-modal-save:hover {
+  background: var(--surface-hover-strong);
+}
+
+.project-modal-save:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
