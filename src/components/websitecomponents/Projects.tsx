@@ -1,52 +1,34 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import "./Projects.css";
 import ProjectCard from "./Projectcard";
 import ProjectModal from "./ProjectModal";
 import { FaPlus } from "react-icons/fa";
+import { Link } from "react-router-dom";
+import type { Project, ProjectUpdates } from "../../projectTypes";
 
-type ProjectItem = {
-  id: number;
-  title: string;
-  description: string;
-  isStored: boolean;
+type ProjectsProps = {
+  projects: Project[];
+  onAddProject: (title: string, description: string) => void;
+  onProjectUpdate: (projectId: number, updates: ProjectUpdates) => void;
+  onProjectRemove: (projectId: number) => void;
 };
 
-export default function Projects() {
-  const [projects, setProjects] = useState<ProjectItem[]>([]);
+export default function Projects({
+  projects,
+  onAddProject,
+  onProjectUpdate,
+  onProjectRemove,
+}: ProjectsProps) {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  const nextProjectId = useRef(0);
-
-  const updateProject = (
-    projectId: number,
-    updates: Partial<Pick<ProjectItem, "description" | "isStored">>,
-  ) => {
-    setProjects((currentProjects) =>
-      currentProjects.map((project) =>
-        project.id === projectId ? { ...project, ...updates } : project,
-      ),
-    );
-  };
-
-  const removeProject = (projectId: number) => {
-    setProjects((currentProjects) =>
-      currentProjects.filter((project) => project.id !== projectId),
-    );
-  };
-
-  const addStoredProject = (title: string, description: string) => {
-    const id = nextProjectId.current;
-    nextProjectId.current += 1;
-    setProjects((currentProjects) => [
-      ...currentProjects,
-      { id, title, description, isStored: true },
-    ]);
-    setIsAddModalOpen(false);
-  };
 
   return (
     <div className="projects-container">
       <div className="projects-header">
-        <h2 id="projects-heading">Projects</h2>
+        <h2 id="projects-heading">
+          <Link className="projects-heading-link" to="/projects">
+            Projects
+          </Link>
+        </h2>
         <div className="project-create-wrapper">
           <button
             type="button"
@@ -70,16 +52,19 @@ export default function Projects() {
             description={project.description}
             isStored={project.isStored}
             onDescriptionChange={(description) =>
-              updateProject(project.id, { description })
+              onProjectUpdate(project.id, { description })
             }
-            onStore={() => updateProject(project.id, { isStored: true })}
-            onRemove={() => removeProject(project.id)}
+            onStore={() => onProjectUpdate(project.id, { isStored: true })}
+            onRemove={() => onProjectRemove(project.id)}
           />
         ))}
       </div>
       {isAddModalOpen && (
         <ProjectModal
-          onSave={addStoredProject}
+          onSave={(title, description) => {
+            onAddProject(title, description);
+            setIsAddModalOpen(false);
+          }}
           onCancel={() => setIsAddModalOpen(false)}
         />
       )}

@@ -1,0 +1,60 @@
+.workspace-page {
+  box-sizing: border-box;
+  height: calc(100vh - 64px);
+}
+
+.workspace-title {
+  position: relative;
+  left: 24px;
+  width: fit-content;
+  margin: 24px 0;
+  padding: 24px 0 12px;
+  transform: translateY(-36px);
+  color: #d4d4d4;
+  font-size: 1.5rem;
+  animation: workspace-title-to-corner 500ms ease-in-out forwards;
+}
+
+@keyframes workspace-title-to-corner {
+  from {
+    left: 50%;
+    transform: translate(-50%, -12px);
+    font-size: 2rem;
+  }
+
+  to {
+    left: 24px;
+    transform: translateY(-36px);
+    font-size: 1.5rem;
+  }
+}
+
+@keyframes workspace-content-follow-title {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-24px);
+  }
+}
+
+.workspace-content {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  align-items: stretch;
+  gap: 16px;
+  height: 50%;
+  min-height: 0;
+  padding: 0 24px;
+  transform: translateY(-24px);
+  animation: workspace-content-follow-title 500ms ease-in-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-title,
+  .workspace-content {
+    animation: none;
+  }
+}

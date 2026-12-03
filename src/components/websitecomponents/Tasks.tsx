@@ -1,37 +1,24 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import "./Tasks.css";
-import Task from "./TaskCard";
+import TaskCard from "./TaskCard";
 import { FaPlus } from "react-icons/fa";
+import type { Task, TaskUpdates } from "../../taskTypes";
 
-type TaskItem = {
-  id: number;
-  title: string;
-  description: string;
-  isStored: boolean;
+type TasksProps = {
+  tasks: Task[];
+  onAddTask: (title: string) => void;
+  onTaskUpdate: (taskId: number, updates: TaskUpdates) => void;
+  onTaskRemove: (taskId: number) => void;
 };
 
-export default function Tasks() {
-  const [tasks, setTasks] = useState<TaskItem[]>([]);
+export default function Tasks({
+  tasks,
+  onAddTask,
+  onTaskUpdate,
+  onTaskRemove,
+}: TasksProps) {
   const [taskTitle, setTaskTitle] = useState("");
   const [isAddMenuOpen, setIsAddMenuOpen] = useState(false);
-  const nextTaskId = useRef(0);
-
-  const updateTask = (
-    taskId: number,
-    updates: Partial<Pick<TaskItem, "description" | "isStored">>,
-  ) => {
-    setTasks((currentTasks) =>
-      currentTasks.map((task) =>
-        task.id === taskId ? { ...task, ...updates } : task,
-      ),
-    );
-  };
-
-  const removeTask = (taskId: number) => {
-    setTasks((currentTasks) =>
-      currentTasks.filter((task) => task.id !== taskId),
-    );
-  };
 
   return (
     <div className="tasks-container">
@@ -59,12 +46,7 @@ export default function Tasks() {
                   return;
                 }
 
-                const id = nextTaskId.current;
-                nextTaskId.current += 1;
-                setTasks((currentTasks) => [
-                  ...currentTasks,
-                  { id, title, description: "", isStored: false },
-                ]);
+                onAddTask(title);
                 setTaskTitle("");
                 setIsAddMenuOpen(false);
               }}
@@ -104,16 +86,16 @@ export default function Tasks() {
       </div>
       <div className="tasks">
         {tasks.map((task) => (
-          <Task
+          <TaskCard
             key={task.id}
             title={task.title}
             description={task.description}
             isStored={task.isStored}
             onDescriptionChange={(description) =>
-              updateTask(task.id, { description })
+              onTaskUpdate(task.id, { description })
             }
-            onStore={() => updateTask(task.id, { isStored: true })}
-            onRemove={() => removeTask(task.id)}
+            onStore={() => onTaskUpdate(task.id, { isStored: true })}
+            onRemove={() => onTaskRemove(task.id)}
           />
         ))}
       </div>

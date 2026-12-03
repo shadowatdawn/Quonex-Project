@@ -27,6 +27,20 @@
   color: #d4d4d4;
 }
 
+.projects-heading-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.projects-heading-link:hover {
+  text-decoration: underline;
+}
+
+.projects-heading-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 .project-create-wrapper {
   position: relative;
   grid-column: 3;
