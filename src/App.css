@@ -1,0 +1,30 @@
+.App {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.app-content-layout {
+  box-sizing: border-box;
+  display: grid;
+  flex: 1;
+  grid-template-columns: 0 minmax(0, 1fr);
+  min-height: 0;
+  transition: grid-template-columns 200ms ease;
+}
+
+.app-content-layout.sidebar-pinned {
+  grid-template-columns: 240px minmax(0, 1fr);
+}
+
+.app-main-content {
+  grid-column: 2;
+  min-width: 0;
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-content-layout {
+    transition: none;
+  }
+}

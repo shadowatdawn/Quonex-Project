@@ -4,7 +4,7 @@ import ProjectCard from "./Projectcard";
 import ProjectModal from "./ProjectModal";
 import { FaPlus } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import type { Project, ProjectUpdates } from "../../projectTypes";
+import type { Project, ProjectUpdates } from "../../../projectTypes";
 
 type ProjectsProps = {
   projects: Project[];

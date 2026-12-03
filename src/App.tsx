@@ -11,7 +11,8 @@ import type { Task, TaskUpdates } from './taskTypes'
 import type { WorkspaceSection } from './workspaceTypes'
 
 function App() {
-  const [sidebarVisible, setSidebarVisible] = useState(false)
+  const [sidebarPinned, setSidebarPinned] = useState(false)
+  const [sidebarHovered, setSidebarHovered] = useState(false)
   const [theme, setTheme] = useState<'dark' | 'light'>('dark')
   const [projects, setProjects] = useState<Project[]>([])
   const [tasks, setTasks] = useState<Task[]>([])
@@ -19,6 +20,34 @@ function App() {
     useState<WorkspaceSection[]>(['projects'])
   const nextProjectId = useRef(0)
   const nextTaskId = useRef(0)
+  const sidebarCloseTimeout = useRef<number | null>(null)
+  const sidebarVisible = sidebarPinned || sidebarHovered
+
+  const handleSidebarHoverChange = (isHovering: boolean) => {
+    if (sidebarCloseTimeout.current !== null) {
+      window.clearTimeout(sidebarCloseTimeout.current)
+      sidebarCloseTimeout.current = null
+    }
+
+    if (isHovering) {
+      setSidebarHovered(true)
+      return
+    }
+
+    sidebarCloseTimeout.current = window.setTimeout(() => {
+      setSidebarHovered(false)
+      sidebarCloseTimeout.current = null
+    }, 200)
+  }
+
+  const closeSidebar = () => {
+    if (sidebarCloseTimeout.current !== null) {
+      window.clearTimeout(sidebarCloseTimeout.current)
+      sidebarCloseTimeout.current = null
+    }
+    setSidebarPinned(false)
+    setSidebarHovered(false)
+  }
 
   const addProject = (title: string, description: string) => {
     const id = nextProjectId.current
@@ -79,49 +108,58 @@ function App() {
       <div className="App" data-theme={theme}>
         <Header
           sidebarVisible={sidebarVisible}
-          onToggleSidebar={() => setSidebarVisible((visible) => !visible)}
+          onToggleSidebar={() => setSidebarPinned((pinned) => !pinned)}
+          onSidebarHoverChange={handleSidebarHoverChange}
           theme={theme}
           onToggleTheme={() =>
             setTheme((currentTheme) => currentTheme === 'dark' ? 'light' : 'dark')
           }
         />
-        <Sidebar
-          isVisible={sidebarVisible}
-          onCloseSidebar={() => setSidebarVisible(false)}
-          workspaceSections={workspaceSections}
-          onToggleWorkspaceSection={toggleWorkspaceSection}
-        />
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <WorkspacePage
-                sections={workspaceSections}
-                projects={projects}
-                onAddProject={addProject}
-                onProjectUpdate={updateProject}
-                onProjectRemove={removeProject}
-                tasks={tasks}
-                onAddTask={addTask}
-                onTaskUpdate={updateTask}
-                onTaskRemove={removeTask}
-              />
-            }
+        <div
+          className={`app-content-layout${sidebarPinned ? ' sidebar-pinned' : ''}`}
+        >
+          <Sidebar
+            isVisible={sidebarVisible}
+            isOverlay={sidebarHovered && !sidebarPinned}
+            onCloseSidebar={closeSidebar}
+            onSidebarHoverChange={handleSidebarHoverChange}
+            workspaceSections={workspaceSections}
+            onToggleWorkspaceSection={toggleWorkspaceSection}
           />
-          <Route path="/projects" element={<ProjectPage projects={projects} />} />
-          <Route
-            path="/tasks"
-            element={
-              <TasksPage
-                tasks={tasks}
-                onAddTask={addTask}
-                onTaskUpdate={updateTask}
-                onTaskRemove={removeTask}
+          <main className="app-main-content">
+            <Routes>
+              <Route
+                path="/"
+                element={
+                  <WorkspacePage
+                    sections={workspaceSections}
+                    projects={projects}
+                    onAddProject={addProject}
+                    onProjectUpdate={updateProject}
+                    onProjectRemove={removeProject}
+                    tasks={tasks}
+                    onAddTask={addTask}
+                    onTaskUpdate={updateTask}
+                    onTaskRemove={removeTask}
+                  />
+                }
               />
-            }
-          />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+              <Route path="/projects" element={<ProjectPage projects={projects} />} />
+              <Route
+                path="/tasks"
+                element={
+                  <TasksPage
+                    tasks={tasks}
+                    onAddTask={addTask}
+                    onTaskUpdate={updateTask}
+                    onTaskRemove={removeTask}
+                  />
+                }
+              />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </main>
+        </div>
       </div>
     </BrowserRouter>
   )

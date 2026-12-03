@@ -4,14 +4,18 @@ import type { WorkspaceSection } from "../workspaceTypes";
 
 type SidebarProps = {
   isVisible: boolean;
+  isOverlay: boolean;
   onCloseSidebar: () => void;
+  onSidebarHoverChange: (isHovering: boolean) => void;
   workspaceSections: WorkspaceSection[];
   onToggleWorkspaceSection: (section: WorkspaceSection) => void;
 };
 
 export default function Sidebar({
   isVisible,
+  isOverlay,
   onCloseSidebar,
+  onSidebarHoverChange,
   workspaceSections,
   onToggleWorkspaceSection,
 }: SidebarProps) {
@@ -19,7 +23,12 @@ export default function Sidebar({
   const isWorkspacePage = pathname === "/";
 
   return (
-    <aside className="sidebar" hidden={!isVisible}>
+    <aside
+      className={`sidebar${isOverlay ? " sidebar-overlay" : ""}`}
+      hidden={!isVisible}
+      onMouseEnter={() => onSidebarHoverChange(true)}
+      onMouseLeave={() => onSidebarHoverChange(false)}
+    >
       <nav className="sidebar-nav">
         <ul className="sidebar-nav-list">
           <li className="sidebar-nav-item">

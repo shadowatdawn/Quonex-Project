@@ -1,5 +1,5 @@
 import './TasksPage.css'
-import Tasks from '../components/websitecomponents/Tasks'
+import Tasks from '../components/websitecomponents/tasks/Tasks'
 import type { Task, TaskUpdates } from '../taskTypes'
 
 type TasksPageProps = {

@@ -1,6 +1,6 @@
 import './WorkspacePage.css'
-import Projects from '../components/websitecomponents/Projects'
-import Tasks from '../components/websitecomponents/Tasks'
+import Projects from '../components/websitecomponents/projects/Projects'
+import Tasks from '../components/websitecomponents/tasks/Tasks'
 import type { Project, ProjectUpdates } from '../projectTypes'
 import type { Task, TaskUpdates } from '../taskTypes'
 import type { WorkspaceSection } from '../workspaceTypes'
@@ -31,7 +31,9 @@ export default function WorkspacePage({
   return (
     <div className="workspace-page">
       <h1 className="workspace-title">Workspace</h1>
-      <div className="workspace-content">
+      <div
+        className={`workspace-content${sections.length > 1 ? ' workspace-content-multiple' : ''}`}
+      >
         {sections.includes('projects') && (
           <Projects
             projects={projects}

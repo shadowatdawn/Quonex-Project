@@ -1,5 +1,5 @@
 import './ProjectPage.css'
-import StoredProject from '../components/websitecomponents/StoredProject'
+import StoredProject from '../components/websitecomponents/projects/StoredProject'
 import type { Project } from '../projectTypes'
 
 type ProjectPageProps = {

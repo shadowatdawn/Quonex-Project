@@ -2,7 +2,7 @@ import { useState } from "react";
 import "./Tasks.css";
 import TaskCard from "./TaskCard";
 import { FaPlus } from "react-icons/fa";
-import type { Task, TaskUpdates } from "../../taskTypes";
+import type { Task, TaskUpdates } from "../../../taskTypes";
 
 type TasksProps = {
   tasks: Task[];

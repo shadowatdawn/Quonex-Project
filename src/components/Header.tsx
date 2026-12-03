@@ -11,6 +11,7 @@ import { FaSun } from "react-icons/fa";
 type HeaderProps = {
   sidebarVisible: boolean;
   onToggleSidebar: () => void;
+  onSidebarHoverChange: (isHovering: boolean) => void;
   theme: "dark" | "light";
   onToggleTheme: () => void;
 };
@@ -18,6 +19,7 @@ type HeaderProps = {
 export default function Header({
   sidebarVisible,
   onToggleSidebar,
+  onSidebarHoverChange,
   theme,
   onToggleTheme,
 }: HeaderProps) {
@@ -30,6 +32,8 @@ export default function Header({
           aria-label="Toggle sidebar"
           aria-expanded={sidebarVisible}
           onClick={onToggleSidebar}
+          onMouseEnter={() => onSidebarHoverChange(true)}
+          onMouseLeave={() => onSidebarHoverChange(false)}
         >
           <FaBars />
         </button>
