@@ -1,19 +1,21 @@
-import { useState } from "react";
 import { FaCheck, FaTimes } from "react-icons/fa";
 import "./WorkflowTaskEditor.css";
 
 type WorkflowTaskEditorProps = {
+  title: string;
+  description: string;
+  onChange: (title: string, description: string) => void;
   onSave: (title: string, description: string) => void;
-  onCancel: () => void;
+  onClose: () => void;
 };
 
 export default function WorkflowTaskEditor({
+  title,
+  description,
+  onChange,
   onSave,
-  onCancel,
+  onClose,
 }: WorkflowTaskEditorProps) {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-
   const saveTask = () => {
     const trimmedTitle = title.trim();
     if (!trimmedTitle) {
@@ -29,7 +31,7 @@ export default function WorkflowTaskEditor({
       onKeyDown={(event) => {
         if (event.key === "Escape") {
           event.stopPropagation();
-          onCancel();
+          onClose();
         }
       }}
     >
@@ -41,7 +43,7 @@ export default function WorkflowTaskEditor({
           aria-label="Task title"
           value={title}
           autoFocus
-          onChange={(event) => setTitle(event.target.value)}
+          onChange={(event) => onChange(event.target.value, description)}
           onKeyDown={(event) => {
             if (event.key === "Enter") {
               event.preventDefault();
@@ -52,9 +54,9 @@ export default function WorkflowTaskEditor({
           <button
             type="button"
             className="workflow-task-editor-cancel"
-            aria-label="Cancel adding task"
-            title="Cancel"
-            onClick={onCancel}
+            aria-label="Close task editor"
+            title="Close"
+            onClick={onClose}
           >
             <FaTimes aria-hidden="true" />
           </button>
@@ -73,9 +75,9 @@ export default function WorkflowTaskEditor({
       <textarea
         className="workflow-task-editor-description"
         aria-label="Task description"
-          placeholder="Task description"
+        placeholder="Task description"
         value={description}
-        onChange={(event) => setDescription(event.target.value)}
+        onChange={(event) => onChange(title, event.target.value)}
       />
     </div>
   );

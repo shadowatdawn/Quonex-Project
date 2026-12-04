@@ -156,6 +156,84 @@
   display: none;
 }
 
+.project-modal-task-creation {
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.project-modal-task-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.project-modal-task-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.project-modal-add-task-button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.project-modal-add-task-button:hover {
+  background: var(--surface-hover-strong);
+}
+
+.project-modal-add-task-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.project-modal-task-draft-status {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.project-modal-task-editor {
+  width: 100%;
+}
+
+.project-modal-task-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-modal-task-items a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.project-modal-task-items a:hover,
+.project-modal-task-items a:focus-visible {
+  background: var(--surface-hover);
+}
+
+.project-modal-task-list-empty {
+  margin: 0;
+  color: var(--text-muted);
+}
+
 .project-modal-title-input {
   box-sizing: border-box;
   width: 100%;
@@ -193,31 +271,6 @@
 
 .project-modal-description-input::placeholder {
   color: var(--text-muted);
-}
-
-.project-modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 12px;
-}
-
-.project-modal-save {
-  padding: 8px 14px;
-  border: 0;
-  border-radius: 6px;
-  background: var(--surface-hover);
-  color: var(--text-primary);
-  font: inherit;
-  cursor: pointer;
-}
-
-.project-modal-save:hover {
-  background: var(--surface-hover-strong);
-}
-
-.project-modal-save:disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
 }
 
 @keyframes project-create-layout-in {

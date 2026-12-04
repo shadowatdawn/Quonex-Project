@@ -25,3 +25,22 @@
   white-space: pre-wrap;
   color: var(--text-muted);
 }
+
+.stored-project-tasks {
+  margin-top: 14px;
+  color: var(--text-primary);
+}
+
+.stored-project-tasks-heading {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+}
+
+.stored-project-tasks ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.stored-project-tasks li {
+  overflow-wrap: anywhere;
+}

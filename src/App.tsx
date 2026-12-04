@@ -6,7 +6,7 @@ import Sidebar from './components/Sidebar'
 import WorkspacePage from './pages/WorkspacePage'
 import ProjectPage from './pages/ProjectPage'
 import TasksPage from './pages/TasksPage'
-import type { Project, ProjectUpdates } from './projectTypes'
+import type { Project, ProjectTask, ProjectUpdates } from './projectTypes'
 import type { Task, TaskUpdates } from './taskTypes'
 import type { WorkspaceSection } from './workspaceTypes'
 
@@ -49,13 +49,25 @@ function App() {
     setSidebarHovered(false)
   }
 
-  const addProject = (title: string, description: string) => {
+  const addProject = (
+    title: string,
+    description: string,
+    projectTasks: ProjectTask[],
+  ) => {
     const id = nextProjectId.current
     nextProjectId.current += 1
     setProjects((currentProjects) => [
       ...currentProjects,
-      { id, title, description, isStored: true },
+      {
+        id,
+        title,
+        description,
+        tasks: projectTasks,
+        taskDraft: null,
+        isStored: true,
+      },
     ])
+    return id
   }
 
   const updateProject = (projectId: number, updates: ProjectUpdates) => {

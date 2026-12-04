@@ -4,11 +4,20 @@ import './ProjectPage.css'
 import '../components/websitecomponents/projects/Projects.css'
 import StoredProject from '../components/websitecomponents/projects/StoredProject'
 import ProjectModal from '../components/websitecomponents/projects/ProjectModal'
-import type { Project, ProjectUpdates } from '../projectTypes'
+import {
+  DEFAULT_PROJECT_TITLE,
+  type Project,
+  type ProjectTask,
+  type ProjectUpdates,
+} from '../projectTypes'
 
 type ProjectPageProps = {
   projects: Project[];
-  onAddProject: (title: string, description: string) => void;
+  onAddProject: (
+    title: string,
+    description: string,
+    tasks: ProjectTask[],
+  ) => number;
   onProjectUpdate: (projectId: number, updates: ProjectUpdates) => void;
 }
 
@@ -18,21 +27,27 @@ export default function ProjectPage({
   onProjectUpdate,
 }: ProjectPageProps) {
   const storedProjects = projects.filter((project) => project.isStored)
-  const [isAddModalOpen, setIsAddModalOpen] = useState(false)
   const [selectedProjectId, setSelectedProjectId] = useState<number | null>(null)
+  const [isNewProject, setIsNewProject] = useState(false)
   const selectedProject = storedProjects.find(
     (project) => project.id === selectedProjectId,
   )
-  const isProjectModalOpen = isAddModalOpen || selectedProject !== undefined
+  const isProjectModalOpen = selectedProject !== undefined
 
   const openProject = (projectId: number) => {
-    setIsAddModalOpen(false)
     setSelectedProjectId(projectId)
+    setIsNewProject(false)
+  }
+
+  const openNewProject = () => {
+    const projectId = onAddProject(DEFAULT_PROJECT_TITLE, '', [])
+    setSelectedProjectId(projectId)
+    setIsNewProject(true)
   }
 
   const closeProjectModal = () => {
-    setIsAddModalOpen(false)
     setSelectedProjectId(null)
+    setIsNewProject(false)
   }
 
   const renderStoredProjects = () =>
@@ -41,6 +56,7 @@ export default function ProjectPage({
         key={project.id}
         title={project.title}
         description={project.description}
+        tasks={project.tasks}
         onClick={() => openProject(project.id)}
       />
     ))
@@ -56,10 +72,7 @@ export default function ProjectPage({
             aria-label="Add project"
             title="Add project"
             aria-expanded={isProjectModalOpen}
-            onClick={() => {
-              setSelectedProjectId(null)
-              setIsAddModalOpen(true)
-            }}
+            onClick={openNewProject}
           >
             <FaPlus aria-hidden="true" />
             <span className="projects-add-label">Add a project</span>
@@ -75,8 +88,9 @@ export default function ProjectPage({
       </div>
       {isProjectModalOpen && (
         <ProjectModal
-          key={selectedProject?.id ?? 'new'}
+          key={`${selectedProject.id}-${isNewProject ? 'new' : 'edit'}`}
           initialProject={selectedProject}
+          isNewProject={isNewProject}
           projectList={
             storedProjects.length > 0 ? (
               <div className="project-create-projects-list-items">
@@ -88,13 +102,13 @@ export default function ProjectPage({
               </p>
             )
           }
-          onSave={(title, description) => {
-            if (selectedProject) {
-              onProjectUpdate(selectedProject.id, { title, description })
-            } else {
-              onAddProject(title, description)
-            }
-            closeProjectModal()
+          onChange={(title, description, tasks, taskDraft) => {
+            onProjectUpdate(selectedProject.id, {
+              title,
+              description,
+              tasks,
+              taskDraft,
+            })
           }}
           onCancel={closeProjectModal}
         />

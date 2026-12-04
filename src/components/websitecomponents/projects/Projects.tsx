@@ -4,11 +4,20 @@ import ProjectCard from "./Projectcard";
 import ProjectModal from "./ProjectModal";
 import { FaPlus } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import type { Project, ProjectUpdates } from "../../../projectTypes";
+import { DEFAULT_PROJECT_TITLE } from "../../../projectTypes";
+import type {
+  Project,
+  ProjectTask,
+  ProjectUpdates,
+} from "../../../projectTypes";
 
 type ProjectsProps = {
   projects: Project[];
-  onAddProject: (title: string, description: string) => void;
+  onAddProject: (
+    title: string,
+    description: string,
+    tasks: ProjectTask[],
+  ) => number;
   onProjectUpdate: (projectId: number, updates: ProjectUpdates) => void;
   onProjectRemove: (projectId: number) => void;
 };
@@ -19,7 +28,15 @@ export default function Projects({
   onProjectUpdate,
   onProjectRemove,
 }: ProjectsProps) {
-  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [activeProjectId, setActiveProjectId] = useState<number | null>(null);
+  const activeProject = projects.find(
+    (project) => project.id === activeProjectId,
+  );
+
+  const openNewProject = () => {
+    const projectId = onAddProject(DEFAULT_PROJECT_TITLE, "", []);
+    setActiveProjectId(projectId);
+  };
 
   const renderProjectCards = () =>
     projects.map((project) => (
@@ -27,6 +44,7 @@ export default function Projects({
         key={project.id}
         title={project.title}
         description={project.description}
+        tasks={project.tasks}
         isStored={project.isStored}
         onDescriptionChange={(description) =>
           onProjectUpdate(project.id, { description })
@@ -50,8 +68,8 @@ export default function Projects({
             className="projects-add-button"
             aria-label="Add project"
             title="Add project"
-            aria-expanded={isAddModalOpen}
-            onClick={() => setIsAddModalOpen(true)}
+            aria-expanded={activeProject !== undefined}
+            onClick={openNewProject}
           >
             <FaPlus aria-hidden="true" />
             <span className="projects-add-label">Add a project</span>
@@ -59,8 +77,11 @@ export default function Projects({
         </div>
       </div>
       <div className="projects">{renderProjectCards()}</div>
-      {isAddModalOpen && (
+      {activeProject && (
         <ProjectModal
+          key={`${activeProject.id}-new`}
+          initialProject={activeProject}
+          isNewProject
           projectList={
             projects.length > 0 ? (
               <div className="project-create-projects-list-items">
@@ -70,11 +91,15 @@ export default function Projects({
               <p className="project-create-projects-empty">No projects yet.</p>
             )
           }
-          onSave={(title, description) => {
-            onAddProject(title, description);
-            setIsAddModalOpen(false);
+          onChange={(title, description, tasks, taskDraft) => {
+            onProjectUpdate(activeProject.id, {
+              title,
+              description,
+              tasks,
+              taskDraft,
+            });
           }}
-          onCancel={() => setIsAddModalOpen(false)}
+          onCancel={() => setActiveProjectId(null)}
         />
       )}
     </div>

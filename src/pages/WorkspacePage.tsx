@@ -1,14 +1,18 @@
 import './WorkspacePage.css'
 import Projects from '../components/websitecomponents/projects/Projects'
 import Tasks from '../components/websitecomponents/tasks/Tasks'
-import type { Project, ProjectUpdates } from '../projectTypes'
+import type { Project, ProjectTask, ProjectUpdates } from '../projectTypes'
 import type { Task, TaskUpdates } from '../taskTypes'
 import type { WorkspaceSection } from '../workspaceTypes'
 
 type WorkspacePageProps = {
   sections: WorkspaceSection[];
   projects: Project[];
-  onAddProject: (title: string, description: string) => void;
+  onAddProject: (
+    title: string,
+    description: string,
+    tasks: ProjectTask[],
+  ) => number;
   onProjectUpdate: (projectId: number, updates: ProjectUpdates) => void;
   onProjectRemove: (projectId: number) => void;
   tasks: Task[];

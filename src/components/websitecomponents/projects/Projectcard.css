@@ -88,6 +88,27 @@
   white-space: pre-wrap;
 }
 
+.project-card-tasks {
+  max-height: 40%;
+  margin-top: 12px;
+  overflow-y: auto;
+  color: var(--text-primary);
+}
+
+.project-card-tasks h4 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+}
+
+.project-card-tasks ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.project-card-tasks li {
+  overflow-wrap: anywhere;
+}
+
 .project-stored-indicator {
   position: absolute;
   top: 8px;

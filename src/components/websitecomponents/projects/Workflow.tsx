@@ -1,67 +1,29 @@
-import { useRef, useState } from "react";
+import type { ProjectTask } from "../../../projectTypes";
 import "./Workflow.css";
 import WorkflowCalendar from "./WorkflowCalendar";
-import WorkflowTaskList, {
-  type WorkflowTaskItem,
-} from "./WorkflowTaskList";
+import WorkflowTaskList from "./WorkflowTaskList";
 
-type PendingWorkflowTask = {
-  title: string;
-  description: string;
-  startDate: Date | null;
+type WorkflowProps = {
+  tasks: ProjectTask[];
+  selectionStep: "start" | "due" | null;
+  pendingTaskTitle: string | null;
+  selectedStartDate: Date | null;
+  onDateSelect: (date: Date) => void;
+  onCancelDateSelection: () => void;
+  onTasksChange: (tasks: ProjectTask[]) => void;
 };
 
-export default function Workflow() {
-  const [tasks, setTasks] = useState<WorkflowTaskItem[]>([]);
-  const [pendingTask, setPendingTask] = useState<PendingWorkflowTask | null>(
-    null,
-  );
-  const nextTaskId = useRef(0);
-
-  const selectionStep = pendingTask
-    ? pendingTask.startDate
-      ? "due"
-      : "start"
-    : null;
-
-  const beginTaskDateSelection = (title: string, description: string) => {
-    setPendingTask({ title, description, startDate: null });
-  };
-
-  const selectTaskDate = (date: Date) => {
-    if (!pendingTask) {
-      return;
-    }
-
-    const startDate = pendingTask.startDate;
-    if (startDate === null) {
-      setPendingTask({ ...pendingTask, startDate: date });
-      return;
-    }
-
-    if (date < startDate) {
-      return;
-    }
-
-    const taskId = nextTaskId.current;
-    nextTaskId.current += 1;
-    setTasks((currentTasks) => [
-      ...currentTasks,
-      {
-        id: taskId,
-        title: pendingTask.title,
-        description: pendingTask.description,
-        startDate,
-        dueDate: date,
-      },
-    ]);
-    setPendingTask(null);
-  };
-
+export default function Workflow({
+  tasks,
+  selectionStep,
+  pendingTaskTitle,
+  selectedStartDate,
+  onDateSelect,
+  onCancelDateSelection,
+  onTasksChange,
+}: WorkflowProps) {
   const deleteTask = (taskId: number) => {
-    setTasks((currentTasks) =>
-      currentTasks.filter((task) => task.id !== taskId),
-    );
+    onTasksChange(tasks.filter((task) => task.id !== taskId));
   };
 
   return (
@@ -69,15 +31,14 @@ export default function Workflow() {
       <WorkflowTaskList
         tasks={tasks}
         dateSelectionStep={selectionStep}
-        pendingTaskTitle={pendingTask?.title ?? null}
-        onTaskDetailsSave={beginTaskDateSelection}
-        onCancelDateSelection={() => setPendingTask(null)}
+        pendingTaskTitle={pendingTaskTitle}
+        onCancelDateSelection={onCancelDateSelection}
         onDeleteTask={deleteTask}
       />
       <WorkflowCalendar
         selectionStep={selectionStep}
-        selectedStartDate={pendingTask?.startDate ?? null}
-        onDateSelect={selectTaskDate}
+        selectedStartDate={selectedStartDate}
+        onDateSelect={onDateSelect}
       />
     </div>
   );
