@@ -16,14 +16,22 @@
   display: none;
 }
 
+.sidebar.sidebar-pinned,
 .sidebar-overlay {
-  position: absolute;
-  top: 64px;
+  position: fixed;
+  top: 0;
   left: 0;
-  z-index: 20;
+  z-index: 1000;
   width: 240px;
-  height: calc(100vh - 64px);
+  height: 100vh;
+}
+
+.sidebar-overlay {
   background: color-mix(in srgb, var(--surface-dark) 82%, transparent);
+}
+
+.sidebar-nav {
+  margin-top: 56px;
 }
 
 .sidebar-nav-list {

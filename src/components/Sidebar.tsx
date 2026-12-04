@@ -24,7 +24,7 @@ export default function Sidebar({
 
   return (
     <aside
-      className={`sidebar${isOverlay ? " sidebar-overlay" : ""}`}
+      className={`sidebar${isOverlay ? " sidebar-overlay" : isVisible ? " sidebar-pinned" : ""}`}
       hidden={!isVisible}
       onMouseEnter={() => onSidebarHoverChange(true)}
       onMouseLeave={() => onSidebarHoverChange(false)}

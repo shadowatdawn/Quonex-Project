@@ -1,6 +1,11 @@
-.header-reveal-area {
+.header-shell {
   position: relative;
   z-index: 1100;
+  flex: 0 0 auto;
+}
+
+.header-reveal-area {
+  position: relative;
   flex: 0 0 auto;
   max-height: 12px;
   overflow: hidden;
@@ -12,6 +17,13 @@
 .header-reveal-area:focus-within {
   max-height: 120px;
   overflow: visible;
+}
+
+.header-reveal-area:hover + .collapsed-controls,
+.header-reveal-area:focus-within + .collapsed-controls {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .header-reveal-trigger {
@@ -69,7 +81,8 @@
   min-width: 0;
 }
 
-.user-menu {
+.user-menu,
+.collapsed-menu {
   display: grid;
   width: 32px;
   height: 32px;
@@ -82,8 +95,26 @@
   cursor: pointer;
 }
 
+.collapsed-controls {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  display: flex;
+}
+
+.collapsed-menu:hover,
 .user-menu:hover {
   background: var(--surface-hover);
+}
+
+.user-menu {
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.header-reveal-area:hover .user-menu,
+.header-reveal-area:focus-within .user-menu {
+  opacity: 1;
 }
 
 .header {
