@@ -86,13 +86,70 @@
   aspect-ratio: 1;
 }
 
-.workflow-calendar-day-current {
-  background: #2563eb;
+.workflow-calendar-day-selected {
+  background: #1d4ed8;
   color: #fff;
   font-weight: 700;
+}
+
+.workflow-calendar-day-current-selecting {
+  animation: workflow-calendar-current-day-blink 1s linear infinite;
+  color: #fff;
+}
+
+.workflow-calendar-date-button {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.workflow-calendar-date-button:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.workflow-calendar-date-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
 }
 
 .workflow-calendar-nav-button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
+}
+
+.workflow-calendar-date-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+@keyframes workflow-calendar-current-day-blink {
+  0% {
+    background-color: #2563eb;
+    animation-timing-function: steps(1, end);
+  }
+
+  50% {
+    background-color: transparent;
+    animation-timing-function: steps(1, end);
+  }
+
+  100% {
+    background-color: #2563eb;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workflow-calendar-day-current-selecting {
+    animation: none;
+    background-color: #2563eb;
+    color: #fff;
+  }
 }

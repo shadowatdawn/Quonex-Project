@@ -60,6 +60,16 @@
   white-space: pre-wrap;
 }
 
+.workflow-task-date {
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+  color: var(--text-muted);
+}
+
+.workflow-task-date strong {
+  color: var(--text-primary);
+}
+
 .workflow-task-menu-button:focus-visible,
 .workflow-task-delete-button:focus-visible {
   outline: 2px solid currentColor;

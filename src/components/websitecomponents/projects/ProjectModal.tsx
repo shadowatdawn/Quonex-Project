@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
 import "./ProjectModal.css";
@@ -7,6 +7,10 @@ import Workflow from "./Workflow";
 
 type ProjectModalProps = {
   projectList: ReactNode;
+  initialProject?: {
+    title: string;
+    description: string;
+  };
   onSave: (title: string, description: string) => void;
   onCancel: () => void;
 };
@@ -16,11 +20,15 @@ type ProjectModalSection = (typeof projectModalSections)[number];
 
 export default function ProjectModal({
   projectList,
+  initialProject,
   onSave,
   onCancel,
 }: ProjectModalProps) {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [title, setTitle] = useState(initialProject?.title ?? "");
+  const [description, setDescription] = useState(
+    initialProject?.description ?? "",
+  );
   const [activeSection, setActiveSection] =
     useState<ProjectModalSection>("Content");
 
@@ -37,6 +45,20 @@ export default function ProjectModal({
   return createPortal(
     <div
       className="project-create-layout"
+      onClick={(event) => {
+        const target = event.target;
+        const clickedProjectCard =
+          target instanceof Element && target.closest(".stored-project");
+
+        if (
+          panelRef.current &&
+          target instanceof Node &&
+          !panelRef.current.contains(target) &&
+          !clickedProjectCard
+        ) {
+          onCancel();
+        }
+      }}
       onKeyDown={(event) => {
         if (event.key === "Escape") {
           event.stopPropagation();
@@ -51,7 +73,7 @@ export default function ProjectModal({
         <h2 id="project-create-projects-heading">Projects</h2>
         <div className="project-create-projects-list">{projectList}</div>
       </aside>
-      <div className="project-create-panel">
+      <div className="project-create-panel" ref={panelRef}>
         <form
           className="project-modal"
           aria-labelledby="project-modal-heading"
@@ -60,14 +82,14 @@ export default function ProjectModal({
           <button
             type="button"
             className="project-modal-cancel"
-            aria-label="Cancel new project"
-            title="Cancel project"
+            aria-label={initialProject ? "Close project editor" : "Cancel new project"}
+            title={initialProject ? "Close editor" : "Cancel project"}
             onClick={onCancel}
           >
             <FaTimes aria-hidden="true" />
           </button>
           <h1 className="project-modal-heading" id="project-modal-heading">
-            Create project
+            {initialProject ? "Edit project" : "Create project"}
           </h1>
           <div className="project-modal-data-block" role="group" aria-label="Project sections">
             {projectModalSections.map((section) => (
@@ -117,7 +139,7 @@ export default function ProjectModal({
               className="project-modal-save"
               disabled={!title.trim()}
             >
-              Save
+              {initialProject ? "Save changes" : "Save"}
             </button>
           </div>
         </form>

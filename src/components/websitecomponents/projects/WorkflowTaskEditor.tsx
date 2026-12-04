@@ -59,7 +59,7 @@ export default function WorkflowTaskEditor({
             <FaTimes aria-hidden="true" />
           </button>
           <button
-            type="submit"
+            type="button"
             className="workflow-task-editor-save"
             aria-label="Save task"
             title="Save task"
@@ -73,6 +73,7 @@ export default function WorkflowTaskEditor({
       <textarea
         className="workflow-task-editor-description"
         aria-label="Task description"
+          placeholder="Task description"
         value={description}
         onChange={(event) => setDescription(event.target.value)}
       />

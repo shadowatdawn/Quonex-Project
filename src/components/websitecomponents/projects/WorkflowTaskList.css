@@ -39,6 +39,34 @@
   background: var(--surface-hover);
 }
 
+.workflow-task-list-add-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.workflow-task-list-date-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.workflow-task-list-date-prompt p {
+  margin: 0;
+}
+
+.workflow-task-list-date-prompt button {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--surface-hover);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
 .workflow-task-list-items {
   display: flex;
   min-height: 0;

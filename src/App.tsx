@@ -105,7 +105,23 @@ function App() {
 
   return (
     <BrowserRouter>
-      <div className="App" data-theme={theme}>
+      <div
+        className="App"
+        data-theme={theme}
+        onClick={(event) => {
+          if (!sidebarVisible) {
+            return
+          }
+
+          const target = event.target
+          if (
+            target instanceof Element &&
+            !target.closest('.sidebar, .user-menu, .collapsed-menu')
+          ) {
+            closeSidebar()
+          }
+        }}
+      >
         <Header
           sidebarVisible={sidebarVisible}
           onToggleSidebar={() => setSidebarPinned((pinned) => !pinned)}
@@ -150,6 +166,7 @@ function App() {
                   <ProjectPage
                     projects={projects}
                     onAddProject={addProject}
+                    onProjectUpdate={updateProject}
                   />
                 }
               />

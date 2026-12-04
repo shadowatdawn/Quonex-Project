@@ -1,32 +1,35 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { FaPlus } from "react-icons/fa";
 import WorkflowTask from "./WorkflowTask";
 import WorkflowTaskEditor from "./WorkflowTaskEditor";
 import "./WorkflowTaskList.css";
 
-type SavedWorkflowTask = {
+export type WorkflowTaskItem = {
   id: number;
   title: string;
   description: string;
+  startDate: Date;
+  dueDate: Date;
 };
 
-export default function WorkflowTaskList() {
-  const [tasks, setTasks] = useState<SavedWorkflowTask[]>([]);
+type WorkflowTaskListProps = {
+  tasks: WorkflowTaskItem[];
+  dateSelectionStep: "start" | "due" | null;
+  pendingTaskTitle: string | null;
+  onTaskDetailsSave: (title: string, description: string) => void;
+  onCancelDateSelection: () => void;
+  onDeleteTask: (taskId: number) => void;
+};
+
+export default function WorkflowTaskList({
+  tasks,
+  dateSelectionStep,
+  pendingTaskTitle,
+  onTaskDetailsSave,
+  onCancelDateSelection,
+  onDeleteTask,
+}: WorkflowTaskListProps) {
   const [isTaskEditorOpen, setIsTaskEditorOpen] = useState(false);
-  const nextTaskId = useRef(0);
-
-  const saveTask = (title: string, description: string) => {
-    const id = nextTaskId.current;
-    nextTaskId.current += 1;
-    setTasks((currentTasks) => [...currentTasks, { id, title, description }]);
-    setIsTaskEditorOpen(false);
-  };
-
-  const deleteTask = (taskId: number) => {
-    setTasks((currentTasks) =>
-      currentTasks.filter((task) => task.id !== taskId),
-    );
-  };
 
   return (
     <section className="workflow-task-list" aria-labelledby="workflow-task-list-title">
@@ -36,14 +39,26 @@ export default function WorkflowTaskList() {
           type="button"
           className="workflow-task-list-add-button"
           aria-label="Add task"
-          title="Add task"
+          title={dateSelectionStep ? "Choose task dates first" : "Add task"}
+          disabled={isTaskEditorOpen || dateSelectionStep !== null}
           onClick={() => setIsTaskEditorOpen(true)}
         >
           <FaPlus aria-hidden="true" />
         </button>
       </header>
+      {dateSelectionStep && pendingTaskTitle && (
+        <div className="workflow-task-list-date-prompt" role="status">
+          <p>
+            Choose a {dateSelectionStep === "start" ? "start" : "due"} date for{" "}
+            <strong>{pendingTaskTitle}</strong> in the calendar.
+          </p>
+          <button type="button" onClick={onCancelDateSelection}>
+            Cancel
+          </button>
+        </div>
+      )}
       <div className="workflow-task-list-items">
-        {tasks.length === 0 && !isTaskEditorOpen ? (
+        {tasks.length === 0 && !isTaskEditorOpen && !dateSelectionStep ? (
           <p className="workflow-task-list-empty">No tasks yet.</p>
         ) : (
           <>
@@ -52,12 +67,17 @@ export default function WorkflowTaskList() {
                 key={task.id}
                 title={task.title}
                 description={task.description}
-                onDelete={() => deleteTask(task.id)}
+                startDate={task.startDate}
+                dueDate={task.dueDate}
+                onDelete={() => onDeleteTask(task.id)}
               />
             ))}
             {isTaskEditorOpen && (
               <WorkflowTaskEditor
-                onSave={saveTask}
+                onSave={(title, description) => {
+                  onTaskDetailsSave(title, description);
+                  setIsTaskEditorOpen(false);
+                }}
                 onCancel={() => setIsTaskEditorOpen(false)}
               />
             )}

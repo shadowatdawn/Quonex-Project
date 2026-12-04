@@ -5,4 +5,6 @@ export type Project = {
   isStored: boolean;
 };
 
-export type ProjectUpdates = Partial<Pick<Project, "description" | "isStored">>;
+export type ProjectUpdates = Partial<
+  Pick<Project, "title" | "description" | "isStored">
+>;

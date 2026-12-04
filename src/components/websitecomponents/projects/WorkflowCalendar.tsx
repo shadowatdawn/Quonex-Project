@@ -12,7 +12,17 @@ const weekdays = [
   { short: "Sat", full: "Saturday" },
 ];
 
-export default function WorkflowCalendar() {
+type WorkflowCalendarProps = {
+  selectionStep: "start" | "due" | null;
+  selectedStartDate: Date | null;
+  onDateSelect: (date: Date) => void;
+};
+
+export default function WorkflowCalendar({
+  selectionStep,
+  selectedStartDate,
+  onDateSelect,
+}: WorkflowCalendarProps) {
   const today = new Date();
   const [displayMonth, setDisplayMonth] = useState(
     () => new Date(today.getFullYear(), today.getMonth(), 1),
@@ -100,19 +110,53 @@ export default function WorkflowCalendar() {
                 year === today.getFullYear() &&
                 month === today.getMonth() &&
                 day === today.getDate();
-              const date = day
+              const selectedDate = day ? new Date(year, month, day) : null;
+              const dateTime = day
                 ? `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`
                 : undefined;
+              const isSelectedStartDate =
+                selectedDate !== null &&
+                selectedStartDate !== null &&
+                selectedDate.getTime() === selectedStartDate.getTime();
+              const isBeforeStartDate =
+                selectionStep === "due" &&
+                selectedStartDate !== null &&
+                selectedDate !== null &&
+                selectedDate < selectedStartDate;
+              const calendarDayClassName = [
+                "workflow-calendar-day",
+                isToday && "workflow-calendar-day-current",
+                isSelectedStartDate && "workflow-calendar-day-selected",
+                isToday &&
+                  selectionStep === "start" &&
+                  "workflow-calendar-day-current-selecting",
+              ]
+                .filter(Boolean)
+                .join(" ");
 
               return (
                 <div
-                  className={`workflow-calendar-day${isToday ? " workflow-calendar-day-current" : ""}`}
+                  className={calendarDayClassName}
                   role="gridcell"
                   aria-current={isToday ? "date" : undefined}
                   aria-label={day ? `${monthLabel} ${day}` : undefined}
                   key={`${weekIndex}-${dayIndex}`}
                 >
-                  {day && <time dateTime={date}>{day}</time>}
+                  {day &&
+                    (selectionStep ? (
+                      <button
+                        type="button"
+                        className="workflow-calendar-date-button"
+                        aria-label={`Select ${selectedDate?.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })} as ${selectionStep} date`}
+                        aria-pressed={isSelectedStartDate}
+                        disabled={isBeforeStartDate}
+                        onClick={() => selectedDate && onDateSelect(selectedDate)}
+                      >
+                        <time dateTime={dateTime}>{day}</time>
+                      </button>
+                    ) : (
+                      <time dateTime={dateTime}>{day}</time>
+                    ))}
                 </div>
               );
             })}
