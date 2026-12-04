@@ -7,7 +7,7 @@
   position: relative;
   left: 24px;
   width: fit-content;
-  margin: 24px 0;
+  margin: 42px 0;
   padding: 24px 0 12px;
   transform: translateY(-36px);
   color: #d4d4d4;
@@ -35,7 +35,7 @@
   }
 
   to {
-    transform: translateY(-24px);
+    transform: translateY(-52px);
   }
 }
 
@@ -44,7 +44,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
-  gap: 16px;
+  margin-top: 0px;
+  gap: 14px;
   height: 50%;
   min-height: 0;
   padding: 0 24px;
@@ -53,6 +54,7 @@
 }
 
 .workspace-content-multiple {
+  margin-top: 0px;
   grid-template-columns: minmax(0, 1fr);
 }
 

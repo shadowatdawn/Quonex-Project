@@ -5,29 +5,38 @@
   padding: 24px;
 }
 
-.project-page-title {
+.project-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   margin: 12px 0 24px;
+}
+
+.project-page-title {
+  margin: 0;
   color: #d4d4d4;
   font-size: 1.5rem;
 }
 
 .project-page-content {
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
 }
 
 .stored-projects-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 16px;
+}
+
+.stored-projects-list > .stored-project {
+  flex: 0 1 320px;
 }
 
 .project-page-empty {
   color: var(--text-muted);
-}
-
-@media (max-width: 560px) {
-  .stored-projects-list {
-    grid-template-columns: 1fr;
-  }
+  text-align: center;
 }

@@ -1,0 +1,67 @@
+.workflow-task {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--surface-card);
+}
+
+.workflow-task-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.workflow-task-title {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.workflow-task-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 4px;
+  margin: -4px -4px 0 0;
+}
+
+.workflow-task-menu-button,
+.workflow-task-delete-button {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.workflow-task-menu-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.workflow-task-delete-button:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.workflow-task-description {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+}
+
+.workflow-task-menu-button:focus-visible,
+.workflow-task-delete-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

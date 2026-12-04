@@ -21,6 +21,21 @@ export default function Projects({
 }: ProjectsProps) {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
+  const renderProjectCards = () =>
+    projects.map((project) => (
+      <ProjectCard
+        key={project.id}
+        title={project.title}
+        description={project.description}
+        isStored={project.isStored}
+        onDescriptionChange={(description) =>
+          onProjectUpdate(project.id, { description })
+        }
+        onStore={() => onProjectUpdate(project.id, { isStored: true })}
+        onRemove={() => onProjectRemove(project.id)}
+      />
+    ));
+
   return (
     <div className="projects-container">
       <div className="projects-header">
@@ -36,7 +51,6 @@ export default function Projects({
             aria-label="Add project"
             title="Add project"
             aria-expanded={isAddModalOpen}
-            aria-haspopup="dialog"
             onClick={() => setIsAddModalOpen(true)}
           >
             <FaPlus aria-hidden="true" />
@@ -44,23 +58,18 @@ export default function Projects({
           </button>
         </div>
       </div>
-      <div className="projects">
-        {projects.map((project) => (
-          <ProjectCard
-            key={project.id}
-            title={project.title}
-            description={project.description}
-            isStored={project.isStored}
-            onDescriptionChange={(description) =>
-              onProjectUpdate(project.id, { description })
-            }
-            onStore={() => onProjectUpdate(project.id, { isStored: true })}
-            onRemove={() => onProjectRemove(project.id)}
-          />
-        ))}
-      </div>
+      <div className="projects">{renderProjectCards()}</div>
       {isAddModalOpen && (
         <ProjectModal
+          projectList={
+            projects.length > 0 ? (
+              <div className="project-create-projects-list-items">
+                {renderProjectCards()}
+              </div>
+            ) : (
+              <p className="project-create-projects-empty">No projects yet.</p>
+            )
+          }
           onSave={(title, description) => {
             onAddProject(title, description);
             setIsAddModalOpen(false);

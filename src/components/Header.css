@@ -1,3 +1,82 @@
+.header-shell.header-intro .header-reveal-area {
+  animation: header-intro-area 2.2s ease-in-out both;
+}
+
+.header-shell.header-intro .header-container {
+  animation: header-intro-panel 2.2s ease-in-out both;
+  pointer-events: auto;
+}
+
+.header-shell.header-intro .collapsed-controls {
+  animation: header-intro-controls 2.2s ease-in-out both;
+  pointer-events: none;
+}
+
+@keyframes header-intro-area {
+  0%,
+  10%,
+  90%,
+  100% {
+    max-height: 12px;
+  }
+
+  30%,
+  70% {
+    max-height: 120px;
+  }
+}
+
+@keyframes header-intro-panel {
+  0%,
+  10%,
+  14% {
+    transform: translateY(-100%);
+  }
+
+  30%,
+  70% {
+    transform: translateY(0);
+  }
+
+  86%,
+  90%,
+  100% {
+    transform: translateY(-100%);
+  }
+
+  0%,
+  10%,
+  90%,
+  100% {
+    visibility: hidden;
+  }
+
+  14%,
+  30%,
+  70%,
+  86% {
+    visibility: visible;
+  }
+}
+
+@keyframes header-intro-controls {
+  0%,
+  10%,
+  90%,
+  100% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  14%,
+  30%,
+  70%,
+  86% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 .header-shell {
   position: relative;
   z-index: 1100;
@@ -329,6 +408,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .header-shell.header-intro .header-reveal-area,
+  .header-shell.header-intro .header-container,
+  .header-shell.header-intro .collapsed-controls {
+    animation: none;
+  }
+
   .header-reveal-area,
   .header-container {
     transition: none;

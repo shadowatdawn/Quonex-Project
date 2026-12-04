@@ -9,6 +9,8 @@ export default function Arrow({ points }: ArrowProps) {
 
   return (
     <svg
+      aria-hidden="true"
+      focusable="false"
       style={{
         width: "100%",
         height: "100%",
@@ -20,13 +22,13 @@ export default function Arrow({ points }: ArrowProps) {
       <polyline
         points={points.map(({ x, y }) => `${x},${y}`).join(" ")}
         fill="none"
-        stroke="black"
-        strokeWidth={2}
+        stroke="currentColor"
+        strokeWidth={1}
       />
 
       <polygon
-        points="0,0 -12,-6 -12,6"
-        fill="black"
+        points="0,0 -6,-3 -6,3"
+        fill="currentColor"
         transform={`translate(${end.x}, ${end.y}) rotate(${angle})`}
       />
     </svg>

@@ -1,0 +1,84 @@
+.workflow-task-editor {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--surface-card);
+}
+
+.workflow-task-editor-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.workflow-task-editor-title {
+  min-width: 0;
+  flex: 1;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.workflow-task-editor-description {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2rem;
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  resize: vertical;
+}
+
+.workflow-task-editor-title:focus,
+.workflow-task-editor-description:focus {
+  outline: 2px solid var(--text-muted);
+  outline-offset: 2px;
+}
+
+.workflow-task-editor-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 4px;
+  margin: -4px -4px 0 0;
+}
+
+.workflow-task-editor-cancel,
+.workflow-task-editor-save {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.workflow-task-editor-cancel:hover,
+.workflow-task-editor-save:hover:not(:disabled) {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.workflow-task-editor-save:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.workflow-task-editor-cancel:focus-visible,
+.workflow-task-editor-save:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

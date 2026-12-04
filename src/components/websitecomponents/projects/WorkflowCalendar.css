@@ -1,0 +1,98 @@
+.workflow-calendar {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--surface-card);
+}
+
+.workflow-calendar-header {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 8px;
+}
+
+.workflow-calendar-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.workflow-calendar-nav-button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.workflow-calendar-nav-button:hover {
+  background: var(--surface-hover);
+}
+
+.workflow-calendar-grid {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.workflow-calendar-weekdays,
+.workflow-calendar-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.workflow-calendar-weekdays {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.workflow-calendar-weekday {
+  display: grid;
+  place-items: center;
+  padding: 4px 0;
+}
+
+.workflow-calendar-weekday abbr {
+  text-decoration: none;
+}
+
+.workflow-calendar-week {
+  flex: 0 0 auto;
+}
+
+.workflow-calendar-day {
+  display: grid;
+  min-width: 0;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  aspect-ratio: 1;
+}
+
+.workflow-calendar-day-current {
+  background: #2563eb;
+  color: #fff;
+  font-weight: 700;
+}
+
+.workflow-calendar-nav-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

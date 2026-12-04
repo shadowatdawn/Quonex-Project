@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./Header.css";
 import { FaSearch } from "react-icons/fa";
 import { FaBell } from "react-icons/fa";
@@ -23,11 +24,20 @@ export default function Header({
   theme,
   onToggleTheme,
 }: HeaderProps) {
+  const [isIntroPlaying, setIsIntroPlaying] = useState(true);
+
   return (
-    <div className="header-shell">
+    <div
+      className={`header-shell${isIntroPlaying ? " header-intro" : ""}`}
+      onMouseEnter={() => setIsIntroPlaying(false)}
+      onFocusCapture={() => setIsIntroPlaying(false)}
+    >
       <div className="header-reveal-area">
         <button type="button" className="header-reveal-trigger" aria-label="Show header" />
-        <div className="header-container">
+        <div
+          className="header-container"
+          onAnimationEnd={() => setIsIntroPlaying(false)}
+        >
           <div className="header-container-left">
             <button
               type="button"

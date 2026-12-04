@@ -144,7 +144,15 @@ function App() {
                   />
                 }
               />
-              <Route path="/projects" element={<ProjectPage projects={projects} />} />
+              <Route
+                path="/projects"
+                element={
+                  <ProjectPage
+                    projects={projects}
+                    onAddProject={addProject}
+                  />
+                }
+              />
               <Route
                 path="/tasks"
                 element={
